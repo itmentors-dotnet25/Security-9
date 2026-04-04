@@ -1,0 +1,9 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+
+# Локальные секреты (Google OAuth и т.п.) — не коммитить
+appsettings.Secrets.json
+**/appsettings.Secrets.json
