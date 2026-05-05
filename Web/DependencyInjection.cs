@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Mvc;
+using Web.Authentication.Basic;
 using Web.Middleware;
 
 namespace Web;
@@ -19,6 +21,12 @@ public static class DependencyInjection
             // так как валидация уже обрабатывается через FluentValidation + Pipeline
             options.SuppressModelStateInvalidFilter = true;
         });
+        
+        // 🔹 Регистрация кастомной схемы Basic Auth
+        services.AddAuthentication()
+            .AddScheme<AuthenticationSchemeOptions, BasicAuthenticationHandler>(
+                "Basic", // ← Имя схемы (используется в [Authorize])
+                options => { }); // ← Опции схемы (пока пустые)
 
         // Глобальный обработчик исключений (ASP.NET Core 8+ IExceptionHandler)
         services.AddExceptionHandler<ExceptionHandler>();
