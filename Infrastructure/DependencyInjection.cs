@@ -1,4 +1,5 @@
 ﻿using Application.Shared.Interfaces;
+using Infrastructure.Options;
 using Infrastructure.Persistence.Database.Context;
 using Infrastructure.Persistence.Database.Repositories;
 using Infrastructure.Services;
@@ -24,6 +25,12 @@ public static class DependencyInjection
 
         // Инфраструктурные сервисы
         services.AddSingleton<IPasswordHasher, BcryptPasswordHasher>();
+        
+        // 🔹 Привязка секции "Jwt" к классу JwtOptions
+        services.Configure<JwtOptions>(configuration.GetSection("Authentication:Jwt"));
+    
+        // 🔹 Регистрация сервиса генерации токенов
+        services.AddScoped<IJwtService, JwtService>();
 
         return services;
     }

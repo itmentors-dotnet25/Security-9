@@ -46,4 +46,19 @@ public class AuthController(ISender sender) : ControllerBase
             ? Ok(new { message = "Basic authentication successful", username = User.Identity.Name })
             : Unauthorized(new { message = "Invalid or missing Authorization header" });
     }
+    
+    /// <summary>
+    /// Вход по логину/email и паролю с выдачей JWT.
+    /// </summary>
+    [HttpPost("login-jwt")]
+    [AllowAnonymous] // ← Анонимный, проверка кредов внутри хендлера
+    [ProducesResponseType(typeof(LoginUserResult), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> LoginJwt(
+        [FromBody] LoginUserDto dto, 
+        CancellationToken ct)
+    {
+        var result = await sender.Send(dto.ToCommand(), ct);
+        return Ok(result);
+    }
 }

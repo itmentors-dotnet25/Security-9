@@ -91,6 +91,14 @@ public class ExceptionHandler(ILogger<ExceptionHandler> logger) : IExceptionHand
                 problemDetails.Detail = "Please try again later.";
                 httpContext.Response.Headers.RetryAfter = "30";
                 break;
+            
+            case InvalidCredentialsException domainEx when domainEx.ErrorCode == ErrorCodes.InvalidCredentials:
+                httpContext.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                problemDetails.Status = StatusCodes.Status401Unauthorized;
+                problemDetails.Title = "Invalid Credentials";
+                problemDetails.Detail = domainEx.Message;
+                problemDetails.Extensions["errorCode"] = domainEx.ErrorCode;
+                break;
 
             default:
                 break;

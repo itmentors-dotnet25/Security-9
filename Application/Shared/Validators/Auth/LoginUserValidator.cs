@@ -3,11 +3,15 @@ using FluentValidation;
 
 namespace Application.Shared.Validators.Auth;
 
-public class LoginUserValidator : AbstractValidator<LoginUserDto>
+public class LoginUserCommandValidator : AbstractValidator<LoginUserDto>
 {
-    public LoginUserValidator()
+    public LoginUserCommandValidator()
     {
-        RuleFor(x => x.Username).NotEmpty();
-        RuleFor(x => x.Password).NotEmpty();
+        RuleFor(x => x.Identifier)
+            .NotEmpty().WithMessage("Username or email is required")
+            .MaximumLength(100);
+            
+        RuleFor(x => x.Password)
+            .NotEmpty().WithMessage("Password is required");
     }
 }

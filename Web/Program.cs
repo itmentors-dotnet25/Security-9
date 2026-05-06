@@ -6,6 +6,13 @@ using Web.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// 🔹 Загружаем секретный файл, если он существует
+builder.Configuration.AddJsonFile(
+    "appsettings.Secrets.json", 
+    optional: true,  // Не падать, если файла нет (например, на CI/CD)
+    reloadOnChange: true // Перезагружать при изменении (удобно при разработке)
+);
+
 // === Логирование ===
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()

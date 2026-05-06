@@ -1,5 +1,8 @@
-﻿using Microsoft.AspNetCore.Authentication;
+﻿using System.Text;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 using Web.Authentication.Basic;
 using Web.Middleware;
 
@@ -22,11 +25,33 @@ public static class DependencyInjection
             options.SuppressModelStateInvalidFilter = true;
         });
         
-        // 🔹 Регистрация кастомной схемы Basic Auth
-        services.AddAuthentication()
-            .AddScheme<AuthenticationSchemeOptions, BasicAuthenticationHandler>(
-                "Basic", // ← Имя схемы (используется в [Authorize])
-                options => { }); // ← Опции схемы (пока пустые)
+        // 🔹 Настройка аутентификации
+        services.AddAuthentication(options =>
+            {
+                // Дефолтные схемы: если в контроллере не указано явно, используется Bearer
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+            })
+            .AddJwtBearer(options =>
+            {
+                // Читаем настройки напрямую из конфигурации.
+                // Используем тот же путь "Authentication:Jwt", что и при регистрации JwtOptions
+                var jwtSection = configuration.GetSection("Authentication:Jwt");
+    
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    ValidIssuer = jwtSection["Issuer"],
+                    ValidAudience = jwtSection["Audience"],
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(jwtSection["SecretKey"] ?? string.Empty)),
+                    ClockSkew = TimeSpan.Zero
+                };
+            })
+            .AddScheme<AuthenticationSchemeOptions, BasicAuthenticationHandler>("Basic", _ => { });
 
         // Глобальный обработчик исключений (ASP.NET Core 8+ IExceptionHandler)
         services.AddExceptionHandler<ExceptionHandler>();

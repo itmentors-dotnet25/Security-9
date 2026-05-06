@@ -4,7 +4,7 @@
 /// Машиночитаемые коды бизнес-ошибок.
 /// Используются в логах, мониторинге и ответах API (RFC 7807).
 /// </summary>
-public static class ErrorCode
+public static class ErrorCodes
 {
     // Auth / Users
     public const string UserDuplicate = "USER_DUPLICATE";

@@ -32,6 +32,9 @@
 
         <!-- Абстракция логирования -->
         <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.3" />
+
+        <!-- Jwt -->
+        <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.18.0" />
     </ItemGroup>
     
     <ItemGroup>

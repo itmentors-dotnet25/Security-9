@@ -25,7 +25,7 @@ public class RegisterUserCommandHandler(
         {
             throw new ConflictException(
                 "Username or email already exists.",
-                ErrorCode.UserDuplicate,
+                ErrorCodes.UserDuplicate,
                 new { request.Username, request.Email }
             );
         }
