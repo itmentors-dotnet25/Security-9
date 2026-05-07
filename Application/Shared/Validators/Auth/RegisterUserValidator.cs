@@ -1,5 +1,4 @@
-﻿using Application.Features.Commands.Auth;
-using Application.Shared.DTOs.Auth;
+﻿using Application.Features.Commands.Auth.RegisterUser;
 using FluentValidation;
 
 namespace Application.Shared.Validators.Auth;

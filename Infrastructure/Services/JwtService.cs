@@ -1,7 +1,7 @@
 ﻿using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using Application.Features.Commands.Auth;
+using Application.Features.Commands.Auth.LoginUser;
 using Application.Shared.Interfaces;
 using Domain.Entities;
 using Infrastructure.Options;

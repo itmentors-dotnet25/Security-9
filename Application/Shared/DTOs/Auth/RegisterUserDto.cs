@@ -1,4 +1,4 @@
-﻿using Application.Features.Commands.Auth;
+﻿using Application.Features.Commands.Auth.RegisterUser;
 
 namespace Application.Shared.DTOs.Auth;
 

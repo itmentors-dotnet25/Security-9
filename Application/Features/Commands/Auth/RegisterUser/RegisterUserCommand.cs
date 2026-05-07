@@ -1,6 +1,6 @@
 ﻿using MediatR;
 
-namespace Application.Features.Commands.Auth;
+namespace Application.Features.Commands.Auth.RegisterUser;
 
 /// <summary>
 /// Команда регистрации пользователя.
@@ -10,8 +10,3 @@ namespace Application.Features.Commands.Auth;
 /// <param name="Password">Пароль (в открытом виде, хешируется в хендлере)</param>
 public record RegisterUserCommand(string Username, string Email, string Password) 
     : IRequest<RegisterUserResult>;
-
-/// <summary>
-/// Результат успешной регистрации.
-/// </summary>
-public record RegisterUserResult(int Id, string Username, string Email);

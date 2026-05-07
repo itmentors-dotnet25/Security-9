@@ -14,11 +14,12 @@ builder.Configuration.AddJsonFile(
 );
 
 // === Логирование ===
-Log.Logger = new LoggerConfiguration()
-    .WriteTo.Console()
-    .Enrich.FromLogContext()
-    .CreateLogger();
-builder.Host.UseSerilog();
+builder.Host.UseSerilog((context, services, configuration) =>
+    configuration
+        .ReadFrom.Configuration(context.Configuration)  // Читает секцию "Serilog" из appsettings*.json
+        .ReadFrom.Services(services)
+        .MinimumLevel.Override("Application", Serilog.Events.LogEventLevel.Debug)
+);
 
 // Add services to the container.
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

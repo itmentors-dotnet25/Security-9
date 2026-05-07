@@ -3,7 +3,7 @@ using Domain.Entities;
 using Domain.Exceptions;
 using MediatR;
 
-namespace Application.Features.Commands.Auth;
+namespace Application.Features.Commands.Auth.RegisterUser;
 
 /// <summary>
 /// Обработчик команды регистрации.

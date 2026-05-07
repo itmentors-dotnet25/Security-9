@@ -2,7 +2,7 @@
 using Domain.Exceptions;
 using MediatR;
 
-namespace Application.Features.Commands.Auth;
+namespace Application.Features.Commands.Auth.LoginUser;
 
 /// <summary>
 /// Обработчик входа: проверяет учётные данные и выдаёт JWT.

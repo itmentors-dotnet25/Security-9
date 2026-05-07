@@ -1,4 +1,4 @@
-﻿using Application.Features.Commands.Auth;
+﻿using Application.Features.Commands.Auth.LoginUser;
 using Domain.Entities;
 
 namespace Application.Shared.Interfaces;

@@ -5,6 +5,7 @@ riderModule.iml
 /_ReSharper.Caches/
 .idea
 *.DotSettings.user
+*/logs
 
 # Локальные секреты (Google OAuth и т.п.) — не коммитить
 appsettings.Secrets.json

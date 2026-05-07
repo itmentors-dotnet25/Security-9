@@ -1,6 +1,9 @@
-﻿using Application.Features.Commands.Auth;
+﻿using Application.Features.Commands.Auth.LoginUser;
+using Application.Features.Commands.Auth.RegisterUser;
 using Application.Shared.DTOs.Auth;
 using MediatR;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -60,5 +63,40 @@ public class AuthController(ISender sender) : ControllerBase
     {
         var result = await sender.Send(dto.ToCommand(), ct);
         return Ok(result);
+    }
+    
+    /// <summary>
+    /// Инициирует вход через Google (OAuth 2.0).
+    /// Перенаправляет пользователя на страницу входа Google.
+    /// </summary>
+    [HttpGet("login-google")]
+    [AllowAnonymous]
+    public IActionResult LoginGoogle()
+    {
+        // Запускаем OAuth-поток со схемой "Google"
+        // Фреймворк сам сгенерирует state, redirect_uri и уведёт пользователя на accounts.google.com
+        return Challenge(
+            new AuthenticationProperties 
+            { 
+                RedirectUri = "/api/auth/oauth-success" // Куда вернуться после обработки ответа от Google
+            }, 
+            GoogleDefaults.AuthenticationScheme);
+    }
+    
+    /// <summary>
+    /// Эндпоинт после успешного OAuth.
+    /// Клиент получает токен из строки запроса и может сохранить его.
+    /// В реальном приложении здесь можно отдать красивую страницу или редирект на фронтенд.
+    /// </summary>
+    [HttpGet("oauth-success")]
+    [AllowAnonymous]
+    public IActionResult OAuthSuccess([FromQuery] string token)
+    {
+        if (string.IsNullOrEmpty(token))
+            return BadRequest(new { error = "Missing token" });
+
+        // Возвращаем токен в формате, удобном для клиента
+        // Клиент может прочитать это из fetch/axios ответа и сохранить в localStorage
+        return Ok(new { access_token = token, token_type = "Bearer" });
     }
 }
